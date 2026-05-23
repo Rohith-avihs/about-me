@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bukka Rohith Reddy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0d0d0d;
+    --surface:  #161616;
+    --border:   #2a2a2a;
+    --text:     #e8e8e8;
+    --muted:    #888888;
+    --accent:   #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 99;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6vw;
+    height: 56px;
+  }
+
+  .nav-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 56px 6vw 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-inner { max-width: 680px; }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .hero-name {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .btn-white {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .btn-white:hover { background: #dddddd; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: #555; color: #fff; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 6vw;
+    border-bottom: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* override max-width for full bleed border */
+  section { box-sizing: border-box; width: 100%; max-width: 100%; }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+
+  /* ── ABOUT ── */
+  .about-text {
+    font-size: 15px;
+    color: #b0b0b0;
+    line-height: 1.85;
+    max-width: 620px;
+  }
+
+  .about-text p + p { margin-top: 14px; }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .edu-school { font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  .edu-degree { font-size: 14px; color: var(--muted); }
+  .edu-year {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+
+  .skill-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .skill-list li {
+    font-size: 13px;
+    color: #cccccc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #555;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-bottom: 12px;
+  }
+
+  .project-meta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: #999999;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  .tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech {
+    font-size: 11px;
+    color: #aaaaaa;
+    background: #1e1e1e;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 9px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 440px;
+  }
+
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: border-color 0.15s;
+  }
+
+  .contact-row:hover { border-color: #555; color: #fff; }
+
+  .contact-row-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 6vw;
+    font-size: 12px;
+    color: #444444;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Bukka Rohith Reddy</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-label">B.Tech CSE · Cambridge Institute of Technology, Bangalore</div>
+    <h1 class="hero-name">Bukka Rohith<br>Reddy</h1>
+    <p class="hero-desc">
+      Computer Science student focused on AI, Machine Learning, and Cloud Computing. Building intelligent systems and seeking placement opportunities.
+    </p>
+    <div class="hero-links">
+      <a href="#contact" class="btn btn-white">Get in touch</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <div class="section-title">Who I am</div>
+    <div class="about-text">
+      <p>I'm Rohith, a final-year B.Tech Computer Science student at Cambridge Institute of Technology, Bangalore. Originally from Pulivendula, Andhra Pradesh, I've built my focus around machine learning, cloud computing, and intelligent systems.</p>
+      <p>
+      My interests lie in Machine Learning, Cloud Computing, and building intelligent, scalable systems.
+      </p>
+      <p>My final year project is a self-healing cloud application that uses Kubernetes, Prometheus metrics, a Transformer model, and a PPO Reinforcement Learning agent to autonomously detect and recover from failures.</p>
+      <p>I'm actively looking for placement opportunities in software engineering, AI/ML, and cloud roles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <div class="section-title">Academic background</div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-school">Cambridge Institute of Technology, Bangalore</div>
+        <div class="edu-degree">B.Tech in Computer Science and Engineering</div>
+      </div>
+      <div class="edu-year">2023 – 2027</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <div class="section-title">What I work with</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>C</li>
+          <li>SQL</li>
+          <li>Bash / Shell</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI / ML</div>
+        <ul class="skill-list">
+          <li>Scikit-learn</li>
+          <li>Pandas & NumPy</li>
+          <li>Transformers</li>
+          <li>Reinforcement Learning</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Cloud & DevOps</div>
+        <ul class="skill-list">
+          <li>Kubernetes</li>
+          <li>Docker</li>
+          <li>Prometheus</li>
+          <li>AWS</li>
+          <li>Linux</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools</div>
+        <ul class="skill-list">
+          <li>Excel (Advanced)</li>
+          <li>Git & GitHub</li>
+          <li>DSA / LeetCode</li>
+          <li>System Design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <div class="section-title">What I've built</div>
+    <div class="projects-list">
+
+      <div class="project">
+        <div class="project-meta">Final Year Project</div>
+        <div class="project-title">Self-Healing Cloud Application</div>
+        <p class="project-desc">
+          A Kubernetes-based cloud system that autonomously detects and recovers from failures using Prometheus metrics, a Transformer prediction model, and a PPO Reinforcement Learning agent for intelligent auto-scaling.
+        </p>
+        <div class="tech-row">
+          <span class="tech">Kubernetes</span>
+          <span class="tech">Docker</span>
+          <span class="tech">Prometheus</span>
+          <span class="tech">Python</span>
+          <span class="tech">Transformer</span>
+          <span class="tech">PPO / RL</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-meta">NLP · Python · Streamlit</div>
+        <div class="project-title">AI Paper Evaluation System</div>
+        <p class="project-desc">
+          An automated essay scoring (AES) system that uses NLP to objectively grade student submissions by comparing them against reference answer keys. Uses SBERT for semantic similarity and Cross-Encoders for deep contextual analysis, with real-time Matplotlib graphs comparing AI vs human scores to detect grading bias.
+        </p>
+        <div class="tech-row">
+          <span class="tech">Python</span>
+          <span class="tech">Streamlit</span>
+          <span class="tech">SBERT</span>
+          <span class="tech">Transformers</span>
+          <span class="tech">Scikit-learn</span>
+          <span class="tech">Pandas</span>
+        </div>
+        <div style="margin-top:12px">
+          <a href="https://github.com/Rohith-avihs/AI-Paper-Evaluation" target="_blank" style="font-size:12px; color:#888; text-decoration:none; border:1px solid #2a2a2a; padding:4px 10px; border-radius:3px;">↗ View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-meta">React · Firebase · Full Stack</div>
+        <div class="project-title">ManuReads — Web Reading Platform</div>
+        <p class="project-desc">
+          A responsive book reading and management web application with real-time data synchronization, user authentication, and cloud-based storage. Built with React + Vite for performance and Firebase for scalable backend services.
+        </p>
+        <div class="tech-row">
+          <span class="tech">React</span>
+          <span class="tech">Vite</span>
+          <span class="tech">Firebase</span>
+          <span class="tech">Firestore</span>
+          <span class="tech">Tailwind CSS</span>
+          <span class="tech">JavaScript</span>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://github.com/Rohith-avihs/ManuReads" target="_blank" style="font-size:12px; color:#888; text-decoration:none; border:1px solid #2a2a2a; padding:4px 10px; border-radius:3px;">↗ View on GitHub</a>
+          <a href="https://manureads-net.web.app" target="_blank" style="font-size:12px; color:#888; text-decoration:none; border:1px solid #2a2a2a; padding:4px 10px; border-radius:3px;">🌐 Live Demo</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Get in touch</div>
+    <p class="contact-desc">
+      Actively seeking placement opportunities in AI/ML, Cloud Computing, and Software Engineering, and open to connecting with professionals and recruiters in these domains.
+    </p>
+    <div class="contact-grid">
+      <a class="contact-row" href="mailto:rohithreddybukka363@gmail.com">
+        <span>rohithreddybukka363@gmail.com</span>
+        <span class="contact-row-label">Email</span>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/bukka-rohith-reddy-708331411" target="_blank">
+        <span>linkedin.com/in/bukka-rohith-reddy-708331411</span>
+        <span class="contact-row-label">LinkedIn</span>
+      </a>
+      <a class="contact-row" href="https://github.com/Rohith-avihs" target="_blank">
+        <span>github.com/Rohith-avihs</span>
+        <span class="contact-row-label">GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Bukka Rohith Reddy · Bangalore · 2026
+</footer>
+
+</body>
+</html>
